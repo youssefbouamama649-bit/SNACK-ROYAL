@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notre menu</title>
+<meta name="claude:search" content="Menu de Snack Royal pour téléphone, avec plats, sandwiches, salades, tacos et boissons. Prix en dirhams. Fond ardoise et titres rouges.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f2;--ink:#252a2b;--red:#b51f24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#252a2b;--ink:#f4f1ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#252a2b;--ink:#f4f1ee;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,sans-serif}
+h1,h2{font-family:'Lobster Two',cursive;font-style:italic}
+h1{text-align:center;font-size:2.6rem;margin:20px 0 8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;color:var(--ink);border:1px solid var(--red);border-radius:20px;padding:4px 14px;text-decoration:none}
+main{max-width:520px;margin:auto;padding:0 16px 30px}
+h2{background:var(--red);color:#fff;text-align:center;font-size:1.6rem;padding:4px;margin:28px 0 8px;transform:rotate(-1deg)}
+p{display:flex;align-items:baseline;gap:8px;margin:8px 0}
+p i{flex:1;border-bottom:2px dotted var(--red);font-style:normal}
+p b{white-space:nowrap}
+</style></head><body>
+<h1>Snack Royal</h1><nav id="n"></nav><main id="m"></main>
+<script>
+const M={
+"Les plats":"Dinde 23|Kafta (viande hachée) 25|Chicken 25|Merguez saucisse 23|Escalope 25|Mixte 27",
+"Sandwiches":"Dinde 13|Kafta (viande hachée) 14|Merguez saucisse 13|Escalope 1p 11|Escalope 1,5p 13|Escalope 2p 16|Poulet 10|Nugget 13|Chicken 18|Omelette à l’espagnole 10",
+"Salades":"Niçoise 10|Thon riz 11|Chicken 16|Mixte 10|Royal 25|Nugget 15",
+"Paninis":"Dinde 15|Kafta (viande hachée) 15|Poulet 13|Escalope 16|Thon 10|Fromage 10",
+"Burgers":"Simple burger 14|Cheeseburger 16|Big burger 19|Big mac 22",
+"Tacos":"Mixte 30|Au choix 25",
+"Poulet":"Poulet entier 80|1/2 poulet 45|1/4 poulet 25",
+"Bocadillos":"Omelette 7|Thon 7",
+"Boissons":"Soda (canette) 5|Eau minérale 6",
+"Desserts":"Glace 8|Fruits PM"};
+Object.entries(M).forEach(([t,l],k)=>{
+n.innerHTML+=`<a href="#s${k}">${t}</a>`;
+m.innerHTML+=`<section id="s${k}"><h2>${t}</h2>`+l.split("|").map(x=>{const j=x.lastIndexOf(" "),v=x.slice(j+1);return `<p><span>${x.slice(0,j)}</span><i></i><b>${v}${v==="PM"?"":" DH"}</b></p>`}).join("")+"</section>";
+});
+</script></body></html>
